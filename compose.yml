@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgresql://trips:trips@db:5432/trips
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      retries: 10
+
+  db:
+    image: postgres:18
+    # 5433 on your computer, so it doesn't clash with a PostgreSQL you already run.
+    ports: ["127.0.0.1:5433:5432"]
+    environment:
+      POSTGRES_USER: trips
+      POSTGRES_PASSWORD: trips
+      POSTGRES_DB: trips
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "trips", "-h", "localhost"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  db:

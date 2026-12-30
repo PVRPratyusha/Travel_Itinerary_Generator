@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --color-ink: #172a45;
+  --color-soft: #53637a;
+  --color-line: #d3dbe5;
+  --color-paper: #f3f6f9;
+  --color-route: #c93a26;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid #2f6fd0;
+  outline-offset: 2px;
+}
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid #a9b6c6;
+  border-radius: 6px;
+  background: white;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Keep Leaflet's own stacking below the page's menus. */
+.leaflet-container {
+  isolation: isolate;
+  font-family: var(--font-sans);
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  font: 700 12px var(--font-sans);
+  box-shadow: 0 1px 4px rgb(23 42 69 / 0.45);
+}
+
+@media print {
+  body { background: white; }
+  .day { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
